@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coffee Shop Menu - Browse our selection of specialty coffee drinks">
+    <title>Coffee Shop Menu</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-title" data-i18n="siteTitle">Coffee Shop Menu</h1>
+                <div class="language-switcher">
+                    <button
+                        class="lang-btn active"
+                        data-lang="en"
+                        aria-label="Switch to English"
+                    >
+                        EN
+                    </button>
+                    <button
+                        class="lang-btn"
+                        data-lang="ru"
+                        aria-label="Switch to Russian"
+                    >
+                        RU
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Category Filter -->
+            <div id="category-filter" class="category-filter hidden">
+                <button class="category-btn active" data-category="all" data-i18n="categoryAll">All</button>
+                <button class="category-btn" data-category="coffee" data-i18n="categoryCoffee">Coffee</button>
+                <button class="category-btn" data-category="dessert" data-i18n="categoryDessert">Desserts</button>
+                <button class="category-btn" data-category="breakfast" data-i18n="categoryBreakfast">Breakfast</button>
+            </div>
+
+            <div id="app">
+                <!-- Loading State -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p class="loading-text" data-i18n="loading">Loading menu...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error" class="error hidden">
+                    <div class="error-icon">⚠</div>
+                    <p class="error-message" data-i18n="error">Unable to load menu. Please try again later.</p>
+                    <button class="retry-btn" data-i18n="retry">Retry</button>
+                </div>
+
+                <!-- Coffee Grid -->
+                <div id="coffee-grid" class="coffee-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2025 Coffee Shop</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
